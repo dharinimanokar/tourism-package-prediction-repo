@@ -64,7 +64,7 @@ if st.button("Predict Purchase Likelihood"):
         # Predicting likelihood using the calibrated classification threshold (0.45)
         proba = model.predict_proba(input_data)[0, 1]
         prediction = 1 if proba >= 0.45 else 0
-        
+
         st.subheader("Prediction Results:")
         if prediction == 1:
             st.success(f"The customer is **highly likely** to purchase the package (Probability: {proba:.2%})")
