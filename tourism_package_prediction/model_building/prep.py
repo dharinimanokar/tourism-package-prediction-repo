@@ -20,4 +20,3 @@ ytest.to_csv("ytest.csv", index=False)
 print("Cleaned rows:", len(df), "| train:", len(Xtrain), "| test:", len(Xtest))
 
 print("Data prepared: train/test splits written.")
-print("Type values kept as:", sorted(X["Type"].unique()))
