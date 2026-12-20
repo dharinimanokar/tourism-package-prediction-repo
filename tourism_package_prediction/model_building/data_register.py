@@ -1,15 +1,17 @@
-import pandas as pd
+# =========================================================================
+# COMPONENT: DATASET REGISTRATION AND VALIDATION
+# =========================================================================
 import os
-
+import pandas as pd
 RAW_PATH = "tourism_package_prediction/data/tourism.csv"
 
-# Load the raw dataset
+# Ensure the dataset was successfully populated on local storage
 if not os.path.exists(RAW_PATH):
     raise FileNotFoundError(f"Raw dataset not found at {RAW_PATH}. Please make sure the dataset is uploaded/copied there.")
 
 df = pd.read_csv(RAW_PATH)
 
-# Validate that the expected columns are present before registering it
+# Assert absolute structural schema integrity before committing to workflow steps
 expected_columns = [
     "CustomerID", "ProdTaken", "Age", "TypeofContact", "CityTier",
     "DurationOfPitch", "Occupation", "Gender", "NumberOfPersonVisiting",
